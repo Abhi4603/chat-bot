@@ -1,0 +1,155 @@
+/* Basic reset and body styles for centering */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Center the chatbot container */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+/* Main chatbot container styling */
+.chatbot-container {
+  width: 100%;
+  max-width: 450px; /* Adjust width as needed */
+  height: 80vh; /* Adjust height as needed */
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Ensures child elements respect the border radius */
+}
+
+/* Chatbot header styling */
+.chatbot-header {
+  background-color: #007bff;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+}
+
+.chatbot-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* Messages area styling */
+.chatbot-messages {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto; /* Makes this area scrollable */
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Adds space between messages */
+}
+
+/* Individual message bubble styling */
+.message {
+  padding: 10px 15px;
+  border-radius: 18px;
+  max-width: 75%;
+  word-wrap: break-word; /* Prevents long words from overflowing */
+  line-height: 1.4;
+}
+
+/* User message styling */
+.message.user {
+  background-color: #007bff;
+  color: white;
+  align-self: flex-end; /* Aligns to the right */
+  border-bottom-right-radius: 4px; /* Gives it a "tail" */
+}
+
+/* Bot message styling */
+.message.bot {
+  background-color: #e9e9eb;
+  color: #333;
+  align-self: flex-start; /* Aligns to the left */
+  border-bottom-left-radius: 4px; /* Gives it a "tail" */
+}
+
+/* Typing indicator (styles you provided) */
+.typing-indicator {
+ display: flex;
+ padding: 15px;
+ align-items: center;
+}
+
+.typing-indicator span {
+ height: 10px;
+ width: 10px;
+ background-color: #9E9E9E;
+ border-radius: 50%;
+ display: inline-block;
+ margin: 0 2px;
+ animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-of-type(1) {
+ animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-of-type(2) {
+ animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+ 0%, 80%, 100% {
+   transform: scale(0);
+ } 40% {
+   transform: scale(1.0);
+ }
+}
+
+/* Input area styling */
+.chatbot-input {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid #ddd;
+  background-color: #f9f9f9;
+}
+
+.chatbot-input input {
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  margin-right: 10px;
+  font-size: 1rem;
+}
+
+.chatbot-input input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.chatbot-input button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.chatbot-input button:hover {
+  background-color: #0056b3;
+}
+
+.chatbot-input button:disabled {
+  background-color: #a0c3e6;
+  cursor: not-allowed;
+}
